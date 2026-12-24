@@ -1,7 +1,9 @@
-#stage { position: relative; height: 100svh; min-height: 320px; overflow: hidden; touch-action: pan-y; background: var(--sky); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; }
+#jump { height: 710svh; }
+#stage { position: sticky; top: 0; height: 100svh; min-height: 320px; overflow: hidden; touch-action: pan-y; background: var(--sky); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; }
 #stage.down { cursor: grabbing; }
 #view, #lines { position: absolute; inset: 0; width: 100%; height: 100%; }
-#stage::after { content: ""; position: absolute; inset: auto 0 0; height: 25%; background: linear-gradient(transparent, #1c0d08e0 62%); pointer-events: none; }
+#stage::after { content: ""; position: absolute; inset: auto 0 0; height: 25%; background: linear-gradient(transparent, #1c0d08e0 62%); pointer-events: none; opacity: calc(1 - var(--land, 0) * .75); }
+#stage::before { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; opacity: var(--land, 0); background: radial-gradient(34% 46% at 0 100%, #1c0d08e6 20%, #1c0d0800), radial-gradient(26% 40% at 100% 100%, #1c0d08d9 20%, #1c0d0800); }
 #lines { z-index: 1; pointer-events: none; }
 #lines path { fill: none; stroke: var(--chalk); stroke-width: 1.5; opacity: 0; transition: opacity .2s; }
 .deck, .place, h1 { position: absolute; z-index: 2; }
@@ -31,7 +33,7 @@ h1 { left: var(--pad); top: max(112px, 14svh); width: 46vw; font-size: clamp(44p
   #sound { position: absolute; right: var(--pad); top: 46px; }
   h1 { top: 104px; width: auto; right: var(--pad); font-size: clamp(46px, 14.4vw, 104px); }
   [data-state=still] h1 { font-variation-settings: "wdth" 100; }
-  #stage::after { display: none; }
+  #stage::after, #stage::before { display: none; }
   .deck { padding-bottom: 28px; grid-template-columns: 1fr auto; gap: 20px 16px; }
   #specs { grid-column: 1 / -1; grid-row: 1; justify-content: space-between; }
   #specs dd { font-size: 25px; }
@@ -44,7 +46,7 @@ h1 { left: var(--pad); top: max(112px, 14svh); width: 46vw; font-size: clamp(44p
   .place { left: 250px; top: 24px; }
   #sound { position: static; }
   h1 { top: 62px; right: auto; width: 40vw; font-size: min(6.4vw, 15svh); }
-  #stage::after { display: block; height: 42%; }
+  #stage::after { display: block; height: 42%; } #stage::before { display: block; }
   .deck { padding-bottom: 22px; grid-template-columns: auto 1fr auto; gap: 24px; }
   #specs { grid-column: auto; grid-row: auto; justify-content: space-evenly; }
   #specs dt { font-size: 14px; white-space: nowrap; } #specs dd { font-size: 20px; white-space: nowrap; }
@@ -54,24 +56,58 @@ h1 { left: var(--pad); top: max(112px, 14svh); width: 46vw; font-size: clamp(44p
 }
 @media (prefers-reduced-motion: reduce) { *, ::after { transition: none !important; } }
 
-.scene { position: relative; min-height: min(100svh, 62vw); display: flex; padding: clamp(48px, 7vw, 120px) var(--pad); }
+/* the story below the jump: everything happens in one pinned frame, driven by js/main.js */
+[data-state=ride] .do, [data-state=ride] #specs, [data-state=ride] #lines, [data-state=ride] .place { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+[data-state=ride] h1 { font-variation-settings: "wdth" 118; transition-duration: .5s; }
+[data-state=ride] h1.landing { font-variation-settings: "wdth" 56; width: min-content; font-size: clamp(72px, min(10.4vw, 22svh), 190px); line-height: .88; }
+#cap { position: absolute; z-index: 2; left: var(--pad); bottom: 48px; max-width: 26ch; font-size: 20px; line-height: 1.35; opacity: 0; }
+#cap b { display: block; white-space: nowrap; font-size: 34px; line-height: 1.1; font-weight: 900; font-variation-settings: "wdth" 84; font-variant-numeric: tabular-nums; }
+[data-state=still] #cap, [data-state=live] #cap { display: none; }
+.dusk, .scene { position: absolute; z-index: 3; inset: 0; }
+.dusk { background: #131a33; opacity: 0; pointer-events: none; }
+.scene { visibility: hidden; opacity: 0; overflow: hidden; background: var(--ink); touch-action: auto; user-select: text; -webkit-user-select: text; cursor: auto; }
 .scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.scene > div { position: relative; max-width: 620px; }
+.scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.shop::after { background: linear-gradient(75deg, #0f1830e6 12%, #0f183000 62%); }
+.morning::after { background: linear-gradient(#1c0d0800 82%, var(--ink)); }
+.scene > div { position: absolute; z-index: 1; left: var(--pad); top: clamp(40px, 12svh, 130px); max-width: 620px; }
 .scene p { margin: 18px 0 28px; font-size: 20px; max-width: 34ch; }
-.shop::before, .morning::before { content: ""; position: absolute; z-index: 1; inset: 0; }
-.shop > div, .morning > div { z-index: 2; }
-.shop::before { background: linear-gradient(75deg, #0f1830e6 12%, #0f183000 62%); }
-.shop { align-items: flex-start; }
-.morning { background: #cadbe8; overflow: hidden; padding-top: clamp(40px, 4vw, 64px); }
-.morning img { inset: 9vw 0 auto; height: auto; mask-image: linear-gradient(transparent, #000 17%); }
-.morning p { max-width: 36ch; }
-.morning { justify-content: flex-end; color: var(--ink); }
+.morning { color: var(--ink); }
+.morning img { object-position: 50% 30%; }
+.morning > div { max-width: none; right: var(--pad); top: clamp(16px, 4svh, 44px); display: grid; grid-template-columns: 1fr auto; gap: 14px 40px; align-items: center; }
+.morning h2 { grid-column: 1 / -1; font-size: clamp(34px, min(6.2vw, 13svh), 110px); }
+.morning p { margin: 0; max-width: none; }
 .morning .go { background: var(--ink); color: var(--chalk); }
 .morning :focus-visible { outline-color: var(--ink); }
-@media (max-width: 820px) {
-  .scene { display: block; min-height: 0; padding: 0 0 48px; background: var(--ink); color: var(--chalk); }
-  .scene::before { display: none; }
-  .scene img, .morning img { position: static; mask-image: none; height: auto; aspect-ratio: 5 / 4; }
-  .scene > div { padding: 28px var(--pad) 0; }
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  [data-state=ride] h1 { font-variation-settings: "wdth" 100; }
+  [data-state=ride] h1.landing { width: auto; font-size: 21vw; }
+  #cap { bottom: 30px; right: var(--pad); max-width: none; font-size: 18px; } #cap b { font-size: 29px; }
+  [data-state=ride] .bike { visibility: hidden; }
+  .scene, .morning { color: var(--chalk); }
+  .scene img, .morning img { height: 62%; object-position: 62% 50%; mask-image: linear-gradient(#000 80%, transparent); }
+  .morning img { object-position: 46% 50%; }
+  .scene::after { display: none; }
+  .scene > div, .morning > div { display: block; top: auto; right: var(--pad); bottom: 34px; }
+  .morning h2 { font-size: clamp(38px, 11vw, 80px); }
+  .scene p, .morning p { margin: 14px 0 22px; font-size: 18px; max-width: 34ch; }
   .morning .go { background: var(--chalk); color: var(--ink); }
+  .morning :focus-visible { outline-color: var(--chalk); }
 }
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  .scene > div { top: 34px; } .scene p { font-size: 16px; margin: 10px 0 16px; line-height: 1.35; }
+  .morning > div { top: 14px; } .morning p { display: none; } .go { min-height: 48px; padding: 11px 20px; font-size: 16px; }
+  .morning::after { display: block; } .shop::after { display: block; }
+  .scene img, .morning img { height: 100%; mask-image: none; }
+  #cap { bottom: 18px; font-size: 16px; } #cap b { font-size: 24px; }
+  [data-state=ride] h1.landing { font-size: 20svh; width: min-content; }
+}
+/* reduced motion or no WebGL: the same scenes one after another */
+.flat #jump { height: auto; }
+.flat #stage { position: relative; height: auto; overflow: visible; background: none; }
+.flat #view { height: 100svh; inset: 0 0 auto; }
+.flat .deck { inset: auto 0 auto; top: 100svh; translate: 0 -100%; }
+.flat #stage::after { display: none; }
+.flat #stage::before { position: static; display: block; opacity: 1; background: none; height: 100svh; }
+.flat .dusk, .flat #cap { display: none; }
+.flat .scene { position: relative; visibility: visible; opacity: 1; height: 100svh; min-height: 480px; }

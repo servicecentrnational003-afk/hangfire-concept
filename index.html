@@ -26,12 +26,14 @@
     <button id="sound" type="button" aria-pressed="false">Sound</button>
 </header>
 <main>
-<section id="stage" data-state="live">
-  <canvas id="view" role="img" aria-label="A white motocross bike and its rider in mid-air over the red desert, earth flying all round them"></canvas>
+<section id="jump">
+<div id="stage" data-state="live">
+  <canvas id="view" role="img" aria-label="A white motocross bike and its rider in mid-air over the red desert, earth flying all round them. Scrolling brings them down to land."></canvas>
   <svg id="lines" aria-hidden="true"><path/><path/><path/></svg>
 
   <p class="place">Jump bikes. Moab, Utah</p>
   <h1 id="say">You get one second up here.</h1>
+  <p id="cap" aria-hidden="true"><b></b> <span></span></p>
   <div class="deck">
     <div class="do"><button id="hold" type="button">Hold to stop time</button><p id="tip">Or hold the space bar</p></div>
     <dl id="specs">
@@ -41,11 +43,13 @@
     </dl>
     <a class="bike" href="drop-450.html"><b>Drop 450</b> $11,900</a>
   </div>
+  <div class="dusk"></div>
+  <section class="scene shop"><img src="img/shop.webp" alt="A steel barn at dusk under red cliffs, its door open on a lit workshop with bikes inside" width="1600" height="900">
+    <div><h2>Four bikes. That&rsquo;s the whole shop.</h2><p>Each one is built for a different height. Draw the jump you have in mind and we&rsquo;ll show you which.</p><a class="go" href="bikes.html">Draw your jump</a></div></section>
+  <section class="scene morning"><img src="img/sunrise.webp" alt="Three riders with steaming mugs beside a white van and four bikes, first light on the red cliffs" width="1600" height="900">
+    <div><h2>Ride it before you buy it.</h2><p>Saturdays and Sundays, from the minute the sun clears the ramp.</p><a class="go" href="ride.html">Pick a morning</a></div></section>
+</div>
 </section>
-<section class="scene shop"><img src="img/shop.webp" alt="A steel barn at dusk under red cliffs, its door open on a lit workshop with bikes inside" width="1600" height="900" loading="lazy">
-  <div><h2>Four bikes. That&rsquo;s the whole shop.</h2><p>Each one is built for a different height. Draw the jump you have in mind and we&rsquo;ll show you which.</p><a class="go" href="bikes.html">Draw your jump</a></div></section>
-<section class="scene morning"><img src="img/sunrise.webp" alt="Three riders with steaming mugs beside a white van and four bikes, first light on the red cliffs" width="1600" height="900" loading="lazy">
-  <div><h2>Ride it before you buy it.</h2><p>Saturdays and Sundays, from the minute the sun clears the ramp.</p><a class="go" href="ride.html">Pick a morning</a></div></section>
 </main>
 <footer class="foot">
   <p>Hangfire, Moab, Utah. The shop opens at sunrise and closes when it is too dark to see the ramp.</p>

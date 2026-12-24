@@ -5,7 +5,7 @@
 .cap { position: absolute; left: var(--pad); bottom: 44px; max-width: 24ch; font-size: 21px; line-height: 1.35; opacity: 0; transition: opacity .25s; }
 .cap b { display: block; font-size: 34px; line-height: 1.1; font-weight: 900; font-variation-settings: "wdth" 84; margin-bottom: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cap.on { opacity: 1; }
-.pin::after { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 70% at 0 100%, #1c0d08e8 20%, #1c0d0800 72%); }
+.pin::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#1c0d0800 84%, var(--ink)), radial-gradient(60% 62% at 0 100%, #1c0d08e8 20%, #1c0d0800 72%); }
 .pin h1, .cap { z-index: 1; }
 .price { display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px 60px; align-items: end; padding: clamp(60px, 8vw, 130px) var(--pad) clamp(40px, 5vw, 80px); }
 .price h2 { font-size: clamp(64px, 11vw, 200px); font-variation-settings: "wdth" 118; line-height: .86; }

@@ -77,6 +77,12 @@ export class View {
     const { w } = this.box, W = this.W;
     this.box.x = Math.min(0, Math.max(W - w, this.tall ? W * .5 - focus * w : (W - w) * this.align));
   }
+  // keep the bike and its rider in the window: middle is their centre in the picture, k blends from the usual framing
+  follow(middle, k) {
+    if (this.tall) return; const { w, h } = this.box, { W, H } = this, mix = (a, b) => a + (b - a) * k;
+    this.box.y = mix((H - h) * this.top, Math.min(0, Math.max(H - h, H * .52 - middle * h)));
+    this.box.x = Math.min(0, Math.max(W - w, mix((W - w) * this.align, W * .54 - .485 * w)));
+  }
   toScreen(x, y) { const b = this.box; return [b.x + x * b.w, b.y + y * b.h]; }
   put(slot, source, key) {
     if (this.held[slot] === key && key !== null) return;

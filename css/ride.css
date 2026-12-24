@@ -1,5 +1,6 @@
-.dawn { position: relative; background: #cadbe8; height: min(88svh, 60vw); min-height: 460px; overflow: hidden; color: var(--ink); }
-.dawn img { position: absolute; left: 0; top: 7vw; width: 100%; height: auto; min-height: calc(100% - 7vw); object-fit: cover; mask-image: linear-gradient(transparent, #000 17%); }
+.dawn { position: relative; background: #cadbe8; height: min(96svh, 58vw); min-height: 460px; overflow: hidden; color: var(--ink); }
+.dawn img { position: absolute; left: 0; top: 2vw; width: 100%; height: auto; min-height: calc(100% - 2vw); object-fit: cover; mask-image: linear-gradient(transparent, #000 17%); }
+.dawn::after { content: ""; position: absolute; inset: auto 0 0; height: 13%; background: linear-gradient(#17408f00, var(--sky)); }
 .dawn h1 { position: absolute; left: var(--pad); right: var(--pad); top: 92px; display: flex; flex-wrap: wrap; gap: 0 .22em; font-size: clamp(56px, 11vw, 200px); line-height: .86; font-variation-settings: "wdth" 60; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .top:has(+ main .dawn) { color: var(--ink); }
 .top:has(+ main .dawn) :focus-visible { outline-color: var(--ink); }
