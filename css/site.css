@@ -1,0 +1,27 @@
+:root { --chalk: #f6f1e9; --ink: #1c0d08; --sky: #17408f; --pad: clamp(20px, 3.4vw, 60px); }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+body { min-height: 100svh; background: var(--ink); color: var(--chalk); font: 500 17px/1.5 Anybody, "Arial Narrow", sans-serif; font-variation-settings: "wdth" 96; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+button, input, select { font: inherit; color: inherit; font-variation-settings: inherit; }
+button { font-weight: 700; border: 0; border-radius: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--chalk); outline-offset: 4px; }
+h1, h2 { font-weight: 900; line-height: .96; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: clamp(38px, 5.4vw, 92px); font-variation-settings: "wdth" 62; }
+.top { position: absolute; z-index: 5; inset: 0 0 auto; padding: 20px var(--pad); display: flex; align-items: baseline; gap: 6px 26px; }
+.top .name { font-size: 27px; font-weight: 900; font-variation-settings: "wdth" 130; text-decoration: none; margin-right: auto; }
+.top a:not(.name) { font-weight: 700; padding: 10px 0; text-decoration-color: transparent; transition: text-decoration-color .15s; }
+.top a:not(.name):hover, .top a[aria-current] { text-decoration-color: currentColor; }
+.go { display: inline-block; min-height: 56px; padding: 15px 26px; font-size: 19px; line-height: 26px; font-weight: 700; background: var(--chalk); color: var(--ink); text-decoration: none; transition: transform .12s; }
+.go:active { transform: scale(.97); }
+.go:hover { text-decoration: underline; }
+.foot { padding: 44px var(--pad) 30px; display: flex; flex-wrap: wrap; gap: 14px 48px; justify-content: space-between; background: var(--ink); }
+.foot p { max-width: 62ch; }
+.foot small { font-size: 14px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 820px) {
+  .top { padding-top: 14px; gap: 0 18px; }
+  .top .name { font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The bikes: draw your jump | Hangfire</title>
+<meta name="description" content="Draw a jump over the Moab desert and see which Hangfire bike is built for it. Four bikes from $8,700.">
+<meta property="og:title" content="Draw your jump">
+<meta property="og:description" content="Draw a jump over the Moab desert and see which bike is built for it.">
+<meta property="og:image" content="https://servicecentrnational003-afk.github.io/hangfire-concept/promo/cover.jpg">
+<meta property="og:url" content="https://servicecentrnational003-afk.github.io/hangfire-concept/bikes.html">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17408f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2317408f' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23f6f1e9' d='M3 3h3v3h4V3h3v10h-3V9H6v4H3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/bikes.css">
+</head>
+<body>
+<header class="top">
+    <a class="name" href="index.html">Hangfire</a>
+    <a href="bikes.html" aria-current="page">Bikes</a>
+    <a href="ride.html">Ride days</a>
+</header>
+<main>
+<section id="sky" data-state="all">
+  <img id="desert" src="img/desert.webp" alt="" draggable="false">
+  <svg id="arcs" aria-hidden="true"></svg>
+  <canvas id="dirt" aria-hidden="true"></canvas>
+  <button class="bike" id="long" type="button"><img src="img/bikes/long.webp" alt="" width="1000" height="645" draggable="false"><span><b>Long 500</b> $12,600</span></button>
+  <button class="bike" id="drop" type="button"><img src="img/bikes/drop.webp" alt="" width="1000" height="645" draggable="false"><span><b>Drop 450</b> $11,900</span></button>
+  <button class="bike" id="skip" type="button"><img src="img/bikes/skip.webp" alt="" width="1000" height="645" draggable="false"><span><b>Skip 250</b> $8,700</span></button>
+  <button class="bike" id="hush" type="button"><img src="img/bikes/hush.webp" alt="" width="1000" height="645" draggable="false"><span><b>Hush</b> $9,400</span></button>
+  <div class="say">
+    <div id="intro"><h1>Draw your jump.</h1><p>Pull a bike through the sky. We&rsquo;ll find the one that can take it.</p></div>
+    <div id="live" aria-hidden="true"><p class="big"><span id="up">0</span> ft up</p><p id="more"></p></div>
+    <div id="pick" aria-live="polite"></div>
+  </div>
+</section>
+<section class="all"><h2>All four, side by side</h2><div class="wide" tabindex="0" role="region" aria-label="Comparison of the four bikes"><table>
+<thead><tr><td></td><th scope="col"><img src="img/bikes/hush.webp" alt="" width="1000" height="645" loading="lazy">Hush</th><th scope="col"><img src="img/bikes/skip.webp" alt="" width="1000" height="645" loading="lazy">Skip 250</th><th scope="col"><img src="img/bikes/drop.webp" alt="" width="1000" height="645" loading="lazy">Drop 450</th><th scope="col"><img src="img/bikes/long.webp" alt="" width="1000" height="645" loading="lazy">Long 500</th></tr></thead>
+<tbody>
+<tr><th scope="row">Price</th><td>$9,400</td><td>$8,700</td><td>$11,900</td><td>$12,600</td></tr>
+<tr><th scope="row">Jumps up to</th><td>8 ft</td><td>18 ft</td><td>30 ft</td><td>45 ft</td></tr>
+<tr><th scope="row">Engine</th><td>Electric, 47 hp</td><td>Two-stroke, 44 hp</td><td>Four-stroke, 58 hp</td><td>Four-stroke, 63 hp</td></tr>
+<tr><th scope="row">Weight, ready to ride</th><td>238 lb</td><td>214 lb</td><td>229 lb</td><td>246 lb</td></tr>
+<tr><th scope="row">Seat height</th><td>36.6 in</td><td>37.0 in</td><td>37.4 in</td><td>37.8 in</td></tr>
+<tr><th scope="row">Travel, front / rear</th><td>10.6 / 11.0 in</td><td>11.8 / 12.0 in</td><td>12.2 / 12.4 in</td><td>12.6 / 12.8 in</td></tr>
+</tbody></table></div>
+<p>Every price includes assembly, the first service and one ride day.</p></section>
+</main>
+<footer class="foot">
+  <p>Hangfire, Moab, Utah. The shop opens at sunrise and closes when it is too dark to see the ramp.</p>
+  <p><small>Design concept. The shop, the bikes, the prices and the people are invented; the pictures are AI-generated.</small></p>
+</footer>
+<script type="module" src="js/bikes.js"></script>
+</body>
+</html>

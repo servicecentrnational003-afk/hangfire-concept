@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ride days in Moab | Hangfire</title>
+<meta name="description" content="Pick a Saturday or Sunday, pick a bike, and be at the ramp in Moab at sunrise.">
+<meta property="og:title" content="Be at the ramp at sunrise">
+<meta property="og:description" content="Pick a weekend morning in Moab and ride any of the four bikes.">
+<meta property="og:image" content="https://servicecentrnational003-afk.github.io/hangfire-concept/promo/cover.jpg">
+<meta property="og:url" content="https://servicecentrnational003-afk.github.io/hangfire-concept/ride.html">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17408f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2317408f' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23f6f1e9' d='M3 3h3v3h4V3h3v10h-3V9H6v4H3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/ride.css">
+</head>
+<body>
+<header class="top">
+    <a class="name" href="index.html">Hangfire</a>
+    <a href="bikes.html">Bikes</a>
+    <a href="ride.html" aria-current="page">Ride days</a>
+</header>
+<main>
+<section class="dawn">
+  <img src="img/sunrise.webp" alt="Three riders with steaming mugs beside a white van and four bikes, first light on the red cliffs" width="1600" height="900">
+  <h1><span>Be here at</span> <time id="sun">sunrise</time></h1>
+</section>
+<form id="book" novalidate>
+  <p class="lead">That is when the sun comes up over the ramp on the day you pick. Three hours, any of the four bikes, helmet and boots from us. $140, taken off the price if you buy.</p>
+  <fieldset id="days"><legend>Which morning?</legend><div class="row"></div></fieldset>
+  <fieldset id="which"><legend>Which bike first?</legend><div class="row"></div></fieldset>
+  <fieldset id="been"><legend>What&rsquo;s the highest you&rsquo;ve jumped?</legend><div class="row">
+    <label><input type="radio" name="been" value="0"><span>Never have</span></label>
+    <label><input type="radio" name="been" value="8"><span>Up to 8 ft</span></label>
+    <label><input type="radio" name="been" value="18"><span>8 to 18 ft</span></label>
+    <label><input type="radio" name="been" value="30"><span>More than 18 ft</span></label></div>
+    <p id="start" aria-live="polite"></p></fieldset>
+  <div class="you">
+    <label for="who">Your name<input id="who" name="who" autocomplete="name"></label>
+    <label for="mail">Email<input id="mail" name="mail" type="email" autocomplete="email" inputmode="email"></label>
+    <label for="boot">Boot size, US<select id="boot" name="boot"></select></label>
+  </div>
+  <p id="wrong" role="alert"></p>
+  <button class="go" type="submit">Book the morning</button>
+  <p class="quiet">This is a design concept: nothing you type leaves this page.</p>
+</form>
+<section id="done" tabindex="-1" hidden></section>
+</main>
+<footer class="foot">
+  <p>Hangfire, Moab, Utah. The shop opens at sunrise and closes when it is too dark to see the ramp.</p>
+  <p><small>Design concept. The shop, the bikes, the prices and the people are invented; the pictures are AI-generated.</small></p>
+</footer>
+<script type="module" src="js/ride.js"></script>
+</body>
+</html>

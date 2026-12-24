@@ -1,0 +1,7 @@
+Сайт магазина мотоциклов для прыжков. Мотоцикл летит на вас: зажмите кнопку, время остановится, и его можно обойти кругом. А модель выбираете так: рисуете свой прыжок над пустыней. Концепт, картинки сделаны с ИИ.
+
+A site for a jump bike dealer. Hold to stop the bike in mid-air and walk round it. To choose one, draw your jump across the sky. Concept, AI images.
+
+Какой высоты прыжок нарисуете? How high would you go?
+
+https://servicecentrnational003-afk.github.io/hangfire-concept/
