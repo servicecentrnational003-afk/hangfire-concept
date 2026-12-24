@@ -29,7 +29,7 @@ const TURN = .8, REACH = 1.5, LAND = 3.1, jump = $('jump'), flat = calm || !view
 const scrolled = () => flat ? 0 : Math.max(0, -jump.getBoundingClientRect().top / stage.clientHeight);
 const ramp = (x, a, b) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 let at = scrolled(), from = 0, shownAt = -1;
-const CAPS = [[REACH, '', ''], [2.02, 'Three feet to go.', ''], [2.3, 'Both wheels down.', ''], [2.8, '', 'of the fork\u2019s 12.2.'], [9, 'Landed.', 'The rest of the travel is for the landing you get wrong.']];
+const CAPS = [[REACH, '', ''], [1.66, 'Three feet to go.', ''], [1.86, 'One foot to go.', ''], [2.04, 'Inches.', ''], [2.3, 'Both wheels down.', ''], [2.8, '', 'of the fork\u2019s 12.2.'], [9, 'Landed.', 'The rest of the travel is for the landing you get wrong.']];
 function scenes() {
   if (flat || at === shownAt) return; shownAt = at;
   stage.style.setProperty('--land', ramp(at, .1, 1));
