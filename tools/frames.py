@@ -21,9 +21,9 @@ def clean(i,n):
     return Image.fromarray((a*(1-w*d)+o*w*d).round().astype(np.uint8))
 def one(p):
     n=int(p.stem)-1; i=clean(Image.open(p).convert('RGB'),n)
-    if not n: i.resize((1600,900),Image.LANCZOS).save(out.parent/'still.webp',quality=80)
-    for name,w,q in (('l',1440,66),('s',800,60)):
+    if not n: i.save(out.parent/'still.webp',quality=84)
+    for name,w,q in (('h',1920,80),('l',1440,66),('s',800,60)):
         d=out/name; d.mkdir(parents=True,exist_ok=True)
         i.resize((w,round(w*9/16)),Image.LANCZOS).save(d/f'{n:02d}.webp',quality=q,method=5)
 with ThreadPoolExecutor(6) as ex: list(ex.map(one,sorted(src.glob('*.png'))))
-for name in 'ls': print(name,sum(f.stat().st_size for f in (out/name).glob('*.webp'))//1024,'KB')
+for name in 'hls': print(name,sum(f.stat().st_size for f in (out/name).glob('*.webp'))//1024,'KB')

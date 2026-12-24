@@ -1,9 +1,9 @@
 import { View } from './view.js';
-import { Orbit, LAST } from './orbit.js';
+import { Orbit, LAST, tier } from './orbit.js';
 import { fork, middle, LANDED } from './landing.js';
 
 const $ = id => document.getElementById(id), stage = $('stage'), hold = $('hold'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const small = Math.min(innerWidth, innerHeight) * (devicePixelRatio || 1) < 1000 && innerWidth < 821;
+const size = tier();
 const WORDS = { live: 'You get one second up here.', still: 'Take your time.', ride: 'Now land it.' };
 // parts of the bike, % of the picture, at orbit frames 0, 19, 38, 57, 76, 95
 const PARTS = [
@@ -15,11 +15,11 @@ const along = (list, f) => { const k = f / 19, i = Math.min(4, Math.floor(k)), t
 
 let view; try { view = new View($('view')); } catch { document.documentElement.classList.add('flat'); document.body.style.background = '#17408f url(img/still.webp) 60% 50% / cover'; }
 if (calm) document.documentElement.classList.add('flat'); // no scroll story: the scenes simply follow each other
-const size = small ? 's' : 'l', orbit = new Orbit(`img/orbit/${size}`), JOIN = 47, join = new Orbit(`img/join/${size}`, JOIN), down = new Orbit(`img/land/${size}`, LANDED);
+const orbit = new Orbit(`img/orbit/${size}`), JOIN = 47, join = new Orbit(`img/join/${size}`, JOIN), down = new Orbit(`img/land/${size}`, LANDED);
 const film = name => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline', ''); return v; };
 const launch = film('launch'), pass = film('pass');
 // each film is loaded whole, so it can always jump back to the start
-const load = async (v, name) => { const r = await fetch(`media/${name}${small ? '-s' : ''}.mp4`); if (!r.ok) throw new Error(name); v.src = URL.createObjectURL(await r.blob()); };
+const load = async (v, name) => { const r = await fetch(`media/${name}${size === 'l' ? '' : '-' + size}.mp4`); if (!r.ok) throw new Error(name); v.src = URL.createObjectURL(await r.blob()); };
 let empty = null, broken = false; { const i = new Image(); i.src = 'img/empty.webp'; i.decode().then(() => { empty = i; }).catch(() => {}); }
 
 let mode = 'wait', since = performance.now(), pos = 0, goal = 0, swing = true, intro = true, introEnd = Infinity;
@@ -129,7 +129,9 @@ function frame(now) {
   } else if (mode === 'rest' && (wants() || age > .9)) go('launch');
   if (mode !== 'pass' && pass.currentTime > 0 && mode !== 'rest' && fade >= 1) { pass.pause(); pass.currentTime = 0; }
 
-  orbit.want(pos, dir);
+  if (mode === 'ride' && at > TURN + .3) orbit.trim(LAST, 6); else orbit.want(pos, dir);
+  if (mode !== 'ride' || at < TURN * .5 || at > REACH + .3) join.trim(at > REACH ? JOIN : 0, 4);
+  if (mode !== 'ride' || at > 4) down.trim(at > 4 ? LANDED : 0, 4);
   const f = mode === 'launch' ? Math.max(0, launch.currentTime - .35) / 1.6 : mode === 'still' ? 1 : mode === 'ride' ? 1 - ramp(at, TURN * .5, TURN + .25) : mode === 'pass' ? 1 - pass.currentTime / 1.5 : 0;
   amount = Math.max(0, Math.min(1, f)) * .9;
   flow += ((mode === 'still' || mode === 'ride' ? 0 : mode === 'launch' ? launch.playbackRate : 1.2) - flow) * (1 - Math.exp(-dt * 12)); clock += dt * flow;
@@ -141,7 +143,7 @@ function frame(now) {
     if (falls) {
       const reel = j < 1 && join.blobs.length ? join : down, n = reel === join ? j * JOIN : p * LANDED; reel.want(n, dir = to >= at ? 1 : -1); if (j > .6) down.want(p * LANDED, 1);
       const i = reel.near(n); if (i >= 0) { source = reel.pics.get(i); key = (reel === join ? 'j' : 'd') + i; }
-    } else if (hangs) { if (mode === 'ride') join.want(0, 1); const i = orbit.near(pos); if (i >= 0) { source = orbit.pics.get(i); key = 'o' + i; } }
+    } else if (hangs) { if (mode === 'ride' && at > TURN * .5) join.want(0, 1); const i = orbit.near(pos); if (i >= 0) { source = orbit.pics.get(i); key = 'o' + i; } }
     else { const v = mode === 'launch' || mode === 'wait' ? launch : pass; if (mode === 'wait') { if (empty) { source = empty; key = 'e'; } } else if (v.readyState > 1) { source = v; key = v === launch ? 'l' + v.currentTime : 'p' + v.currentTime; } }
     if (source) { try { view.put(front, source, key); } catch { /* frame not ready */ } fade = Math.min(1, fade + dt / .11); }
     view.draw({ mix: front ? fade : 1 - fade, turn: pos / LAST * 1.2, clock, amount, lean: [leanX, leanY] });

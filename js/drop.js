@@ -1,8 +1,8 @@
 import { View } from './view.js';
-import { Orbit } from './orbit.js';
+import { Orbit, tier } from './orbit.js';
 import { fork, middle, LANDED as LAST } from './landing.js';
 const land = document.getElementById('land'), used = document.getElementById('used'), caps = [...document.querySelectorAll('.cap')];
-const small = innerWidth < 821 && Math.min(innerWidth, innerHeight) * (devicePixelRatio || 1) < 1000, folder = `img/land/${small ? 's' : 'l'}`;
+const folder = `img/land/${tier()}`;
 let view; try { view = new View(document.getElementById('view'), { zoom: innerWidth / innerHeight > 1.8 ? 1 : 1.12, align: 0, top: .8, foot: 150, wide: 1.72 }); } catch { document.querySelector('.pin').style.background = `url(${folder}/40.webp) 50% 60% / cover`; }
 const film = new Orbit(folder, LAST); film.load();
 let at = 0, was = -1, dirty = true;
